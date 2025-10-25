@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+  <title>故事·地图·时间线</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <div class="heading">
+        <h1 id="brand-title">三人故事 · 地图与时间线</h1>
+        <p class="tagline" id="tagline">把故事放在时间与空间中去看见</p>
+      </div>
+      <div class="lang-switch" aria-label="语言切换">
+        <button class="lang-btn active" data-lang="zh">中文</button>
+        <button class="lang-btn" data-lang="en">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel map-panel">
+      <div id="map" aria-label="交互地图" role="region"></div>
+    </section>
+
+    <section class="panel timeline-panel" aria-label="时间线">
+      <div class="timeline-header">
+        <h2 id="timeline-title">关键事件时间线</h2>
+        <div class="controls">
+          <p class="hint" id="hint-text">左右拖动浏览，点击事件查看详情与地图定位</p>
+          <div class="filters" aria-label="人物筛选">
+            <label class="filter" data-person="amei"><input type="checkbox" checked> <span class="swatch" style="background: var(--accent-amei)"></span><span class="filter-name">阿梅</span></label>
+            <label class="filter" data-person="alian"><input type="checkbox" checked> <span class="swatch" style="background: var(--accent-alian)"></span><span class="filter-name">阿莲</span></label>
+            <label class="filter" data-person="ashu"><input type="checkbox" checked> <span class="swatch" style="background: var(--accent-ashu)"></span><span class="filter-name">阿叔</span></label>
+          </div>
+        </div>
+      </div>
+      <div id="timeline" class="timeline"></div>
+    </section>
+
+    <section class="panel details-panel" aria-label="事件详情">
+      <h2 id="details-title">事件详情</h2>
+      <div id="details" class="details">
+        <p class="muted" id="details-placeholder">点击时间线或地图上的任意事件，查看详细说明与地图解析。</p>
+      </div>
+    </section>
+
+    <section class="panel stories-panel" aria-label="受访者故事">
+      <h2 id="stories-title">受访者故事</h2>
+      <div id="stories" class="stories"></div>
+    </section>
+    <section class="panel data-panel" aria-label="采访信息">
+      <h2 id="data-title">采访信息一览</h2>
+      <div id="data-legend" class="muted">说明：时间与地点严格依据采访材料；坐标为近似定位，待受访者确认。</div>
+      <h3 id="data-title-persons">分人物表：时间 / 地点 / 故事</h3>
+      <div id="data-list-persons" class="data-list"></div>
+      <h3 id="data-title-ashu">阿叔地点摘要：地点 / 关联事件 / 说明</h3>
+      <div id="data-list-ashu" class="data-list"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <small id="footer-text">© 2025 叙事实验 · 基于 OpenStreetMap 与 Leaflet 构建</small>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="script.js"></script>
+</body>
+</html>
